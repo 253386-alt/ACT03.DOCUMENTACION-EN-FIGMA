@@ -1,0 +1,31 @@
+{
+  "name": "cms-core-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API de Gestión de Contenido y Orquestación Editorial (cms-core-api)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "start:dist": "node --env-file-if-exists=.env dist/index.js",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "demo": "node --env-file-if-exists=.env scripts/demo.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.1.0",
+    "@fastify/websocket": "^11.0.2",
+    "fastify": "^5.2.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.2",
+    "ws": "^8.18.0"
+  }
+}

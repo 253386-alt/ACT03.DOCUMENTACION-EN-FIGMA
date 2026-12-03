@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landing consumidora · demo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; max-width: 900px; margin-inline: auto; }
+      section { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 12px; padding: 1.25rem; margin-block: 1rem; }
+      pre { overflow-x: auto; }
+      .muted { opacity: 0.7; font-size: 0.9rem; }
+      .error { color: #c00; }
+      form { display: flex; gap: 0.5rem; margin-block: 1rem; }
+      input { padding: 0.5rem; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <h1>Landing consumidora <span class="muted">(ejemplo)</span></h1>
+    <p>
+      Esta página es una landing externa cualquiera. Pide el contenido publicado al CMS
+      (<code>GET /api/v1/public/sites/:site_key/landings/:slug</code>) y lo dibuja. No comparte
+      código con el CMS.
+    </p>
+
+    <form id="form">
+      <input id="site" value="cliente-demo" aria-label="Clave del sitio" />
+      <input id="slug" value="inicio" aria-label="Slug de la landing" />
+      <button type="submit">Cargar</button>
+    </form>
+
+    <p class="muted">CMS: <span id="cms-url"></span></p>
+    <div id="output" aria-live="polite"></div>
+
+    <script>
+      // Cambia esta URL si el CMS vive en otro host.
+      const CMS_URL = 'http://127.0.0.1:3000';
+      document.querySelector('#cms-url').textContent = CMS_URL;
+
+      const output = document.querySelector('#output');
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderSection(block) {
+        const payload = block.content_payload ?? {};
+        const section = el('section');
+        section.dataset.blockType = block.block_type;
+        section.dataset.sectionType = payload.type ?? 'unknown';
+
+        const title = payload.title ?? payload.text ?? payload.heading;
+        if (title) section.append(el('h2', null, String(title)));
+        if (payload.subtitle) section.append(el('p', null, String(payload.subtitle)));
+
+        const items = payload.items ?? payload.plans ?? payload.features;
+        if (Array.isArray(items)) {
+          const list = el('ul');
+          for (const item of items) {
+            if (typeof item === 'string') list.append(el('li', null, item));
+            else if (item && typeof item === 'object') {
+              list.append(el('li', null, String(item.title ?? item.question ?? item.label ?? item.name ?? JSON.stringify(item))));
+            }
+          }
+          section.append(list);
+        }
+
+        if (!section.childElementCount) {
+          const pre = el('pre', 'muted', JSON.stringify(payload, null, 2));
+          section.append(pre);
+        }
+        return section;
+      }
+
+      async function load(siteKey, slug) {
+        output.replaceChildren(el('p', 'muted', 'Cargando…'));
+        try {
+          const response = await fetch(
+            `${CMS_URL}/api/v1/public/sites/${encodeURIComponent(siteKey)}/landings/${encodeURIComponent(slug)}`,
+            { headers: { accept: 'application/json' } },
+          );
+          if (response.status === 404) {
+            output.replaceChildren(
+              el('p', 'error', `No hay una landing publicada "${slug}" en el sitio "${siteKey}".`),
+            );
+            return;
+          }
+          if (!response.ok) {
+            output.replaceChildren(el('p', 'error', `El CMS respondió ${response.status}.`));
+            return;
+          }
+
+          const landing = await response.json();
+          document.title = landing.metadata?.meta_title ?? landing.title;
+
+          const header = el('header');
+          header.append(el('h1', null, landing.title));
+          header.append(
+            el('p', 'muted', `Publicada: ${landing.published_at} · Plantilla congelada: ${landing.layout?.layout_structure ? 'sí' : 'no'}`),
+          );
+
+          output.replaceChildren(header, ...landing.blocks.map(renderSection));
+        } catch (error) {
+          output.replaceChildren(el('p', 'error', `No se pudo contactar al CMS: ${error.message}`));
+        }
+      }
+
+      document.querySelector('#form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        void load(
+          document.querySelector('#site').value.trim(),
+          document.querySelector('#slug').value.trim(),
+        );
+      });
+
+      const params = new URLSearchParams(location.search);
+      void load(
+        params.get('site') ?? document.querySelector('#site').value.trim(),
+        params.get('slug') ?? document.querySelector('#slug').value.trim(),
+      );
+    </script>
+  </body>
+</html>
