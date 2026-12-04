@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ACT03 · Documentación en Figma — CMS Core API" />
+    <title>ACT03 · Documentación en Figma</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --text: #101828;
+        --muted: #667085;
+        --line: #e4e7ec;
+        --accent: #4f46e5;
+        --accent-soft: #eef2ff;
+        --code: #0f172a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f19;
+          --card: #121827;
+          --text: #f2f4f7;
+          --muted: #98a2b3;
+          --line: #1f2937;
+          --accent: #818cf8;
+          --accent-soft: #1e1b4b;
+          --code: #050810;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+      header.site {
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--bg) 80%, transparent);
+        backdrop-filter: blur(8px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+      .brand { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
+      .brand span { color: var(--accent); }
+      nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; margin-left: 1.1rem; }
+      nav a:hover { color: var(--text); }
+
+      .hero { padding: 4.5rem 0 3rem; }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 999px;
+        padding: 0.3rem 0.8rem;
+      }
+      h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; margin: 1rem 0 0.75rem; }
+      .lead { font-size: 1.1rem; color: var(--muted); max-width: 42rem; margin: 0; }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 10px;
+        padding: 0.65rem 1.1rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: var(--card);
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+      section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+      h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
+      .sub { color: var(--muted); margin: 0 0 1.5rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.25rem;
+      }
+      .card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .tag {
+        display: inline-block;
+        margin-top: 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 6px;
+        padding: 0.15rem 0.5rem;
+      }
+
+      ul.endpoints { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+      ul.endpoints li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.6rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.92rem;
+      }
+      .method {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 5px;
+        padding: 0.1rem 0.4rem;
+      }
+      code, .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+      .path { color: var(--text); word-break: break-all; }
+      .note { color: var(--muted); font-size: 0.9rem; }
+
+      footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.88rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+      footer a { color: var(--accent); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="#">ACT<span>03</span> · Figma</a>
+        <nav aria-label="Secciones">
+          <a href="#proyecto">Proyecto</a>
+          <a href="#api">API</a>
+          <a href="#stack">Stack</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <span class="badge">Actividad 03</span>
+        <h1>Documentación en Figma</h1>
+        <p class="lead">
+          Presentación del proyecto <strong>cms-core-api</strong>: una API de gestión de
+          contenido y orquestación editorial, con implementaciones en TypeScript y Python
+          sobre un mismo contrato.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">Ver repositorio</a>
+          <a class="btn" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA/blob/main/examples/landing-consumer.html" rel="noopener">Landing de ejemplo</a>
+        </div>
+      </div>
+
+      <section id="proyecto">
+        <h2>Sobre el proyecto</h2>
+        <p class="sub">Un CMS headless con sitios, plantillas, documentos y publicación de landings.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Sitios y API keys</h3>
+            <p>Alta de sitios, credenciales por sitio y aislamiento de contenido publicado.</p>
+            <span class="tag">Multisitio</span>
+          </article>
+          <article class="card">
+            <h3>Plantillas</h3>
+            <p>Estructuras reutilizables que se congelan al publicar para conservar el layout.</p>
+            <span class="tag">Layouts</span>
+          </article>
+          <article class="card">
+            <h3>Documentos y publicación</h3>
+            <p>Ciclo editorial completo: borradores, validación, publicación y lectura pública.</p>
+            <span class="tag">Editorial</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="api">
+        <h2>Endpoints principales</h2>
+        <p class="sub">Rutas del contrato implementado en ambas versiones de la API.</p>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><span class="path">/api/v1/health</span></li>
+          <li><span class="method">GET</span><span class="path">/api/v1/sites</span></li>
+          <li><span class="method">POST</span><span class="path">/api/v1/sites</span></li>
+          <li><span class="method">GET</span><span class="path">/api/v1/templates</span></li>
+          <li><span class="method">GET</span><span class="path">/api/v1/documents</span></li>
+          <li><span class="method">POST</span><span class="path">/api/v1/documents/:document_id/publish</span></li>
+          <li><span class="method">GET</span><span class="path">/api/v1/public/sites/:site_key/landings/:slug</span></li>
+        </ul>
+        <p class="note" style="margin-top: 1rem;">
+          Respuestas con paginación por cursor, códigos de error de negocio y ETag en los
+          endpoints públicos.
+        </p>
+      </section>
+
+      <section id="stack">
+        <h2>Stack</h2>
+        <p class="sub">Dos implementaciones que comparten la misma base SQLite y el mismo contrato.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>TypeScript · Node.js</h3>
+            <p>Fastify 5, Zod y WebSockets. Punto de entrada en <code>src/index.ts</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Python · FastAPI</h3>
+            <p>Uvicorn y SQLite. Punto de entrada en <code>python_api/app/main.py</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Datos</h3>
+            <p>Base SQLite compartida en <code>data/cms.db</code>, fuera del control de versiones.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>ACT03 · Documentación en Figma — cms-core-api</span>
+        <a href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
