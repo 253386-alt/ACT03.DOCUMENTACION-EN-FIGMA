@@ -3,237 +3,356 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="ACT03 · Documentación en Figma — CMS Core API" />
     <title>ACT03 · Documentación en Figma</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f6f7f9;
-        --card: #ffffff;
-        --text: #101828;
-        --muted: #667085;
-        --line: #e4e7ec;
-        --accent: #4f46e5;
-        --accent-soft: #eef2ff;
-        --code: #0f172a;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b0f19;
-          --card: #121827;
-          --text: #f2f4f7;
-          --muted: #98a2b3;
-          --line: #1f2937;
-          --accent: #818cf8;
-          --accent-soft: #1e1b4b;
-          --code: #050810;
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
-
-      header.site {
-        border-bottom: 1px solid var(--line);
-        background: color-mix(in srgb, var(--bg) 80%, transparent);
-        backdrop-filter: blur(8px);
-        position: sticky;
-        top: 0;
-        z-index: 10;
-      }
-      .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
-      .brand { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
-      .brand span { color: var(--accent); }
-      nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; margin-left: 1.1rem; }
-      nav a:hover { color: var(--text); }
-
-      .hero { padding: 4.5rem 0 3rem; }
-      .badge {
-        display: inline-block;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 999px;
-        padding: 0.3rem 0.8rem;
-      }
-      h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.03em; margin: 1rem 0 0.75rem; }
-      .lead { font-size: 1.1rem; color: var(--muted); max-width: 42rem; margin: 0; }
-
-      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        border-radius: 10px;
-        padding: 0.65rem 1.1rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        text-decoration: none;
-        border: 1px solid var(--line);
-        color: var(--text);
-        background: var(--card);
-        transition: transform 0.15s ease, border-color 0.15s ease;
-      }
-      .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-      section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
-      h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
-      .sub { color: var(--muted); margin: 0 0 1.5rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 1.25rem;
-      }
-      .card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
-      .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-      .tag {
-        display: inline-block;
-        margin-top: 0.8rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 6px;
-        padding: 0.15rem 0.5rem;
-      }
-
-      ul.endpoints { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
-      ul.endpoints li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.6rem;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 0.65rem 0.85rem;
-        font-size: 0.92rem;
-      }
-      .method {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--accent);
-        background: var(--accent-soft);
-        border-radius: 5px;
-        padding: 0.1rem 0.4rem;
-      }
-      code, .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
-      .path { color: var(--text); word-break: break-all; }
-      .note { color: var(--muted); font-size: 0.9rem; }
-
-      footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.88rem; }
-      footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
-      footer a { color: var(--accent); text-decoration: none; }
-      footer a:hover { text-decoration: underline; }
-    </style>
+    <meta
+      name="description"
+      content="Documentación del proyecto cms-core-api: sitios, plantillas, documentos y publicación. Implementaciones en TypeScript y Python sobre el mismo contrato."
+    />
+    <meta name="theme-color" content="#08090D" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ACT03 · Documentación en Figma" />
+    <meta
+      property="og:description"
+      content="Un recorrido por cms-core-api: dos implementaciones, un contrato y una base de datos compartida."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/instrument-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/courier-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
-    <header class="site">
-      <div class="wrap">
-        <a class="brand" href="#">ACT<span>03</span> · Figma</a>
-        <nav aria-label="Secciones">
+    <a class="skip" href="#proyecto">Saltar al contenido</a>
+
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a class="brand" href="#inicio" aria-label="ACT03, inicio">
+          <span class="brand__mark" aria-hidden="true">03</span>
+          <span class="brand__word">act<span>03</span></span>
+          <span class="brand__sub mono">documentación en figma</span>
+        </a>
+
+        <nav class="nav" aria-label="Principal">
           <a href="#proyecto">Proyecto</a>
           <a href="#api">API</a>
           <a href="#stack">Stack</a>
+          <a href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">GitHub</a>
         </nav>
+
+        <div class="topbar__right">
+          <span class="status mono"><span class="status__dot" aria-hidden="true"></span>main · pages</span>
+          <a class="btn btn--solid btn--small" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">Repositorio</a>
+        </div>
       </div>
+      <div class="topbar__rule" aria-hidden="true"><span id="scrollBar"></span></div>
     </header>
 
-    <main class="wrap">
-      <div class="hero">
-        <span class="badge">Actividad 03</span>
-        <h1>Documentación en Figma</h1>
-        <p class="lead">
-          Presentación del proyecto <strong>cms-core-api</strong>: una API de gestión de
-          contenido y orquestación editorial, con implementaciones en TypeScript y Python
-          sobre un mismo contrato.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">Ver repositorio</a>
-          <a class="btn" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA/blob/main/examples/landing-consumer.html" rel="noopener">Landing de ejemplo</a>
+    <main>
+      <!-- ============================================================ HERO -->
+      <section class="hero" id="inicio">
+        <span class="hero__ghost" aria-hidden="true">03</span>
+
+        <div class="wrap hero__in">
+          <div class="hero__copy">
+            <span class="kicker">Actividad 03 — documentación en Figma</span>
+
+            <h1 class="hero__title">
+              Documentación<br />
+              <em>en Figma.</em>
+            </h1>
+
+            <p class="hero__sub">
+              Un recorrido por <strong>cms-core-api</strong>: sitios, plantillas, documentos y
+              publicación de landings. Dos implementaciones —TypeScript y Python— sobre el
+              mismo contrato y la misma base de datos.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--solid" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">
+                Abrir repositorio
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" /></svg>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA/blob/main/examples/landing-consumer.html" rel="noopener">
+                Ver landing de ejemplo
+              </a>
+            </div>
+
+            <dl class="hero__facts">
+              <div>
+                <dt>Entrega</dt>
+                <dd>Actividad <span>03</span></dd>
+              </div>
+              <div>
+                <dt>Implementaciones</dt>
+                <dd>TypeScript <span>+</span> Python</dd>
+              </div>
+              <div>
+                <dt>Persistencia</dt>
+                <dd>SQLite <span>compartida</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="hero__aside" aria-hidden="true">GitHub Pages · main</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ TICKER -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span class="ticker__set">
+            <i></i><span>TypeScript + Node.js</span>
+            <i></i><span>FastAPI + Python</span>
+            <i></i><span>SQLite compartida</span>
+            <i></i><span>Paginación por cursor</span>
+            <i></i><span>ETag en endpoints públicos</span>
+            <i></i><span>Fastify 5</span>
+            <i></i><span>Zod</span>
+            <i></i><span>WebSockets</span>
+            <i></i><span>GitHub Pages · main</span>
+          </span>
+          <span class="ticker__set">
+            <i></i><span>TypeScript + Node.js</span>
+            <i></i><span>FastAPI + Python</span>
+            <i></i><span>SQLite compartida</span>
+            <i></i><span>Paginación por cursor</span>
+            <i></i><span>ETag en endpoints públicos</span>
+            <i></i><span>Fastify 5</span>
+            <i></i><span>Zod</span>
+            <i></i><span>WebSockets</span>
+            <i></i><span>GitHub Pages · main</span>
+          </span>
         </div>
       </div>
 
-      <section id="proyecto">
-        <h2>Sobre el proyecto</h2>
-        <p class="sub">Un CMS headless con sitios, plantillas, documentos y publicación de landings.</p>
-        <div class="grid">
-          <article class="card">
-            <h3>Sitios y API keys</h3>
-            <p>Alta de sitios, credenciales por sitio y aislamiento de contenido publicado.</p>
-            <span class="tag">Multisitio</span>
-          </article>
-          <article class="card">
-            <h3>Plantillas</h3>
-            <p>Estructuras reutilizables que se congelan al publicar para conservar el layout.</p>
-            <span class="tag">Layouts</span>
-          </article>
-          <article class="card">
-            <h3>Documentos y publicación</h3>
-            <p>Ciclo editorial completo: borradores, validación, publicación y lectura pública.</p>
-            <span class="tag">Editorial</span>
-          </article>
+      <!-- ============================================================ PROYECTO -->
+      <section class="section" id="proyecto">
+        <div class="wrap">
+          <div class="sheet-head">
+            <h2 class="h2">Un CMS headless,<br /><em>tres piezas.</em></h2>
+            <div class="sheet-head__side">
+              <p>
+                El contenido se organiza en sitios, plantillas y documentos. Al publicar, la
+                plantilla se congela y la landing queda disponible para cualquier consumidor
+                externo.
+              </p>
+              <p class="sheet-head__note">cms-core-api · contrato compartido</p>
+            </div>
+          </div>
+
+          <div class="aud-grid">
+            <article class="aud" data-reveal style="--i: 0">
+              <span class="aud__num">01 / Sitios</span>
+              <span class="aud__tag">Multisitio</span>
+              <h3 class="aud__title">Sitios y API keys</h3>
+              <p class="aud__body">
+                Alta de sitios, credenciales por sitio y aislamiento del contenido publicado.
+                Cada sitio conserva su propia clave pública de lectura.
+              </p>
+            </article>
+
+            <article class="aud" data-reveal style="--i: 1">
+              <span class="aud__num">02 / Plantillas</span>
+              <span class="aud__tag">Layouts</span>
+              <h3 class="aud__title">Plantillas reutilizables</h3>
+              <p class="aud__body">
+                Estructuras de bloques que definen el layout. Al publicar, la plantilla se
+                congela para que la landing no cambie bajo los pies del lector.
+              </p>
+            </article>
+
+            <article class="aud" data-reveal style="--i: 2">
+              <span class="aud__num">03 / Documentos</span>
+              <span class="aud__tag">Editorial</span>
+              <h3 class="aud__title">Documentos y publicación</h3>
+              <p class="aud__body">
+                Ciclo editorial completo: borradores, validación, publicación y lectura
+                pública con ETag. El contenido se versiona sin romper lo ya publicado.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="api">
-        <h2>Endpoints principales</h2>
-        <p class="sub">Rutas del contrato implementado en ambas versiones de la API.</p>
-        <ul class="endpoints">
-          <li><span class="method">GET</span><span class="path">/api/v1/health</span></li>
-          <li><span class="method">GET</span><span class="path">/api/v1/sites</span></li>
-          <li><span class="method">POST</span><span class="path">/api/v1/sites</span></li>
-          <li><span class="method">GET</span><span class="path">/api/v1/templates</span></li>
-          <li><span class="method">GET</span><span class="path">/api/v1/documents</span></li>
-          <li><span class="method">POST</span><span class="path">/api/v1/documents/:document_id/publish</span></li>
-          <li><span class="method">GET</span><span class="path">/api/v1/public/sites/:site_key/landings/:slug</span></li>
-        </ul>
-        <p class="note" style="margin-top: 1rem;">
-          Respuestas con paginación por cursor, códigos de error de negocio y ETag en los
-          endpoints públicos.
-        </p>
+      <!-- ============================================================ API -->
+      <section class="section" id="api">
+        <div class="wrap">
+          <div class="sheet-head">
+            <h2 class="h2">Rutas que<br /><em>sostienen</em> el contenido.</h2>
+            <div class="sheet-head__side">
+              <p>
+                El mismo contrato en ambas implementaciones: validación, errores de negocio y
+                paginación por cursor. Los endpoints públicos añaden ETag.
+              </p>
+              <p class="sheet-head__note">base /api/v1 · respuestas JSON</p>
+            </div>
+          </div>
+
+          <div class="api-list" data-reveal>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--get">GET</span>
+              <span class="api-row__path">/api/v1/health</span>
+              <span class="api-row__desc">Estado del servicio</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--get">GET</span>
+              <span class="api-row__path">/api/v1/sites</span>
+              <span class="api-row__desc">Listado de sitios</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--post">POST</span>
+              <span class="api-row__path">/api/v1/sites</span>
+              <span class="api-row__desc">Alta de un sitio</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--get">GET</span>
+              <span class="api-row__path">/api/v1/templates</span>
+              <span class="api-row__desc">Catálogo de plantillas</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--get">GET</span>
+              <span class="api-row__path">/api/v1/documents</span>
+              <span class="api-row__desc">Documentos con paginación</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--post">POST</span>
+              <span class="api-row__path">/api/v1/documents/:document_id/publish</span>
+              <span class="api-row__desc">Congela y publica</span>
+            </div>
+            <div class="api-row">
+              <span class="api-row__method api-row__method--get">GET</span>
+              <span class="api-row__path">/api/v1/public/sites/:site_key/landings/:slug</span>
+              <span class="api-row__desc">Lectura pública · ETag</span>
+            </div>
+          </div>
+
+          <p class="api-note">Errores de negocio con código · paginación por cursor</p>
+        </div>
       </section>
 
-      <section id="stack">
-        <h2>Stack</h2>
-        <p class="sub">Dos implementaciones que comparten la misma base SQLite y el mismo contrato.</p>
-        <div class="grid">
-          <article class="card">
-            <h3>TypeScript · Node.js</h3>
-            <p>Fastify 5, Zod y WebSockets. Punto de entrada en <code>src/index.ts</code>.</p>
-          </article>
-          <article class="card">
-            <h3>Python · FastAPI</h3>
-            <p>Uvicorn y SQLite. Punto de entrada en <code>python_api/app/main.py</code>.</p>
-          </article>
-          <article class="card">
-            <h3>Datos</h3>
-            <p>Base SQLite compartida en <code>data/cms.db</code>, fuera del control de versiones.</p>
-          </article>
+      <!-- ============================================================ STACK -->
+      <section class="section" id="stack">
+        <div class="wrap">
+          <div class="sheet-head">
+            <h2 class="h2">Dos lenguajes,<br /><em>un contrato.</em></h2>
+            <div class="sheet-head__side">
+              <p>
+                La implementación de referencia está en TypeScript; la versión en Python
+                replica el contrato sobre la misma base SQLite. Pueden operar sobre los mismos
+                datos.
+              </p>
+              <p class="sheet-head__note">TypeScript 5 · Python 3.13</p>
+            </div>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack" data-reveal style="--i: 0">
+              <div class="stack__head">
+                <span class="stack__label">Implementación 01 · Node.js</span>
+                <span class="stack__dot" aria-hidden="true"></span>
+              </div>
+              <h3 class="stack__title">TypeScript</h3>
+              <p class="stack__text">
+                Fastify 5, Zod y WebSockets. Punto de entrada en <code>src/index.ts</code> y
+                tipado estricto de extremo a extremo.
+              </p>
+              <div class="stack__code">
+                <span><em>$</em> npm run dev</span>
+                <span>→ src/index.ts</span>
+              </div>
+              <div class="stack__foot">
+                <span class="chip">Fastify 5</span>
+                <span class="chip">Zod</span>
+                <span class="chip">ws</span>
+              </div>
+            </article>
+
+            <article class="stack stack--python" data-reveal style="--i: 1">
+              <div class="stack__head">
+                <span class="stack__label">Implementación 02 · Python</span>
+                <span class="stack__dot" aria-hidden="true"></span>
+              </div>
+              <h3 class="stack__title">FastAPI</h3>
+              <p class="stack__text">
+                La misma API sobre SQLite, lista para correr con uvicorn. Punto de entrada en
+                <code>python_api/app/main.py</code>.
+              </p>
+              <div class="stack__code">
+                <span><em>$</em> uvicorn app.main:app</span>
+                <span>→ python_api/app/main.py</span>
+              </div>
+              <div class="stack__foot">
+                <span class="chip">FastAPI</span>
+                <span class="chip">uvicorn</span>
+                <span class="chip">Python 3.13</span>
+              </div>
+            </article>
+          </div>
+
+          <p class="data-note">
+            Comparten la misma base: <code>data/cms.db</code> — fuera de Git por diseño. Ambas
+            implementaciones pueden operar sobre los mismos datos.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================ CIERRE -->
+      <section class="close">
+        <div class="wrap">
+          <span class="kicker close__kicker">03 · Entrega</span>
+          <h2 class="close__title">El diseño también <em>se documenta.</em></h2>
+          <div class="close__actions">
+            <a class="btn btn--solid" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">
+              Abrir repositorio
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" /></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA/blob/main/examples/landing-consumer.html" rel="noopener">
+              Ver landing de ejemplo
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <span>ACT03 · Documentación en Figma — cms-core-api</span>
-        <a href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">GitHub</a>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <span>ACT03 · Documentación en Figma</span>
+        <span>cms-core-api · 2026</span>
+        <a href="https://github.com/253386-alt/ACT03.DOCUMENTACION-EN-FIGMA" rel="noopener">github.com/253386-alt</a>
       </div>
     </footer>
+
+    <script>
+      (function () {
+        const bar = document.getElementById("scrollBar");
+        const onScroll = function () {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        const items = document.querySelectorAll("[data-reveal]");
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          items.forEach(function (el) { el.classList.add("is-in"); });
+          return;
+        }
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.1 },
+        );
+        items.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>
